@@ -1,0 +1,361 @@
+<meta charset="utf-8">
+<title>Les trois petits points</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@700;900&family=Work+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+/* VOICE everyday, cheeky: a moving company that explains JavaScript
+   IDEA the three dots are movers: they unpack boxes (spread) and pack leftovers (rest)
+   PICTURE a big cardboard box bursting open, items spilling out in a row
+   COLOUR kraft ground, black ink, tape yellow, "FRAGILE" red stamp
+   TYPE Big Shoulders Stencil (box lettering) + Work Sans, JetBrains Mono for code
+   LAYOUT title band with the box picture beside it; then one workshop per band, demo beside explanation */
+:root{color-scheme:light dark;--bg:light-dark(#e9d2b0,#2a2017);--paper:light-dark(#f6e8d2,#3a2c1f);--ink:light-dark(#1d1610,#f3e6d2);--muted:light-dark(#6b5641,#c7b296);--kraft:light-dark(#c8915a,#a8713d);--kraft-dark:light-dark(#9c6a38,#7d5228);--tape:light-dark(#f2c230,#e0b020);--red:light-dark(#c8302a,#ff6b5e);--green:light-dark(#2e7d32,#7fd483);--code:light-dark(#1d1610,#140f0a);--code-ink:#f3e6d2}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2{font-family:"Big Shoulders Stencil Display",Impact,sans-serif;font-weight:900;line-height:1.02;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(52px,9vw,104px);margin-bottom:18px}
+h2{font-size:clamp(34px,5vw,52px)}
+h3{margin:0 0 6px;font-size:19px}
+p{margin:0 0 12px;max-width:66ch}
+code,pre{font-family:"JetBrains Mono",ui-monospace,monospace}
+code{font-size:.88em;background:color-mix(in srgb,var(--kraft) 30%,transparent);padding:1px 6px;border-radius:5px}
+pre{background:var(--code);color:var(--code-ink);padding:14px 16px;border-radius:10px;font-size:15px;line-height:1.55;overflow-x:auto;margin:0 0 12px}
+pre .dots{color:var(--tape);font-weight:700}
+.hero{background:var(--kraft);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 3rem)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+.hero p{font-size:19px}
+.stamp{display:inline-block;border:3px solid var(--red);color:var(--red);font:900 22px "Big Shoulders Stencil Display",sans-serif;padding:2px 12px;transform:rotate(-4deg);margin-bottom:14px;letter-spacing:.06em}
+.fig{position:relative;min-height:320px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.workshop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:18px}
+.alt{background:var(--paper)}
+.bench{background:var(--paper);border:2px solid var(--ink);border-radius:14px;padding:16px;box-shadow:6px 6px 0 var(--kraft-dark)}
+.alt .bench{background:var(--bg)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+button{font:600 16px "Work Sans",sans-serif;min-height:44px;padding:8px 16px;border:2px solid var(--ink);border-radius:999px;background:var(--tape);color:#1d1610;cursor:pointer}
+button:hover{filter:brightness(1.07)}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button.ghost{background:transparent;color:var(--ink)}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.box{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px;border:2px dashed var(--kraft-dark);border-radius:8px;background:color-mix(in srgb,var(--kraft) 35%,transparent);min-height:52px}
+.box .label{font:700 13px "JetBrains Mono",monospace;color:var(--muted);width:100%}
+.item{font-size:28px;line-height:1;padding:4px;border-radius:8px;background:var(--paper);border:1px solid var(--kraft-dark);animation:pop .35s ease-out}
+.alt .item{background:var(--bg)}
+.result{font:15px/1.6 "JetBrains Mono",monospace;padding:10px 12px;border-radius:10px;background:var(--code);color:var(--code-ink);overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.verdict{font-weight:700;margin-top:10px}
+.verdict.bad{color:var(--red)}
+.verdict.good{color:var(--green)}
+.quote{font-family:"Big Shoulders Stencil Display",sans-serif;font-size:26px;font-weight:700;line-height:1.15;border-left:6px solid var(--tape);padding-left:14px;margin:14px 0}
+.winner{background:var(--tape);color:#1d1610;border-radius:4px;padding:0 3px}
+.quiz{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin-top:18px}
+.quiz .bench{display:flex;flex-direction:column;gap:6px}
+.quiz button{background:transparent;color:var(--ink);text-align:left;border-radius:10px;font-family:"JetBrains Mono",monospace;font-size:15px}
+.quiz button.ok{background:var(--green);color:white;border-color:var(--green)}
+.quiz button.ko{background:var(--red);color:white;border-color:var(--red)}
+.foot{font-size:15px;color:var(--muted)}
+@keyframes pop{from{transform:scale(.4) translateY(-14px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.item{animation:none}.fly{animation:none!important}}
+@media(max-width:820px){.hero .wrap,.workshop{grid-template-columns:minmax(0,1fr)}.fig{min-height:260px}}
+</style>
+
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <div class="stamp">FRAGILE · JS</div>
+      <h1>Les trois petits points</h1>
+      <p>Non, <code>...</code> n’est pas un silence gêné. C’est une entreprise de déménagement. Elle fait deux métiers, avec la même tenue de travail&nbsp;:</p>
+      <p><strong>Déballer</strong> un carton pour poser ses objets un par un : c’est le <em>spread</em>.<br><strong>Emballer</strong> ce qui reste dans un carton : c’est le <em>rest</em>.</p>
+    </div>
+    <div class="fig" id="hero-fig" aria-label="Un carton qui s'ouvre et dont les objets sortent un par un"></div>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <h2>1. Déballer un tableau</h2>
+    <div class="workshop">
+      <div>
+        <p>Vous préparez la valise des vacances. Sans les trois points, vous mettez <strong>le carton entier</strong> dans la valise, fermé, scotché. Avec eux, vous mettez <strong>son contenu</strong>.</p>
+        <pre>const trousse = ['🪥', '🧴'];
+const valise = [<span id="dots-1" class="dots"></span>trousse, '🩳', '🕶️'];</pre>
+        <p>Cliquez sur les deux boutons et comparez le nombre d’objets dans la valise.</p>
+      </div>
+      <div class="bench">
+        <div class="row">
+          <button type="button" id="sans-1" aria-pressed="true">Sans <code>...</code></button>
+          <button type="button" id="avec-1" aria-pressed="false">Avec <code>...</code></button>
+        </div>
+        <div class="box" id="valise"></div>
+        <div class="result" id="resultat-1"></div>
+        <p class="verdict" id="verdict-1"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <h2>2. La photocopie (le piège)</h2>
+    <div class="workshop">
+      <div>
+        <p><code>const b = a</code> ne copie rien du tout : on colle juste une <strong>deuxième étiquette</strong> sur le même carton. Ajoutez un canard dans <code>b</code>… et regardez <code>a</code>.</p>
+        <p>Avec <code>[...a]</code>, les déménageurs déballent <code>a</code> dans un <strong>carton neuf</strong>. Chacun son carton, chacun ses canards.</p>
+        <p class="quote">« Une étiquette de plus, ce n’est pas un carton de plus. »</p>
+      </div>
+      <div class="bench">
+        <div class="row">
+          <button type="button" id="mode-etiquette" aria-pressed="true"><code>b = a</code></button>
+          <button type="button" id="mode-copie" aria-pressed="false"><code>b = [...a]</code></button>
+        </div>
+        <div class="row"><button type="button" id="canard">🦆 Ajouter un canard dans b</button><button type="button" class="ghost" id="raz-2">↺ Recommencer</button></div>
+        <div class="box"><span class="label">a</span><span id="carton-a"></span></div>
+        <div class="box" style="margin-top:8px"><span class="label">b</span><span id="carton-b"></span></div>
+        <p class="verdict" id="verdict-2"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>3. Déballer des objets</h2>
+    <div class="workshop">
+      <div>
+        <p>Ça marche aussi avec les objets <code>{ }</code>. Les déménageurs vident les deux fiches dans une nouvelle. Si une clé existe deux fois, une règle simple :</p>
+        <p class="quote">« Le dernier qui parle a raison. »</p>
+        <p>Échangez l’ordre et regardez qui gagne le <code>theme</code>.</p>
+      </div>
+      <div class="bench">
+        <pre id="code-3"></pre>
+        <div class="row"><button type="button" id="echanger">⇄ Échanger l’ordre</button></div>
+        <div class="result" id="resultat-3"></div>
+        <p class="verdict" id="verdict-3"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <h2>4. Emballer le reste</h2>
+    <div class="workshop">
+      <div>
+        <p>Même tenue, métier inverse. Dans une décomposition, <code>...reste</code> ramasse <strong>tout ce qui n’a pas été nommé</strong> et le met dans un carton. Il passe donc toujours en dernier : on ne range pas le salon avant d’avoir choisi ses meubles.</p>
+        <p>Choisissez combien de clients sont servis au comptoir. Les autres partent dans <code>reste</code>.</p>
+      </div>
+      <div class="bench">
+        <div class="row" id="choix-4"></div>
+        <pre id="code-4"></pre>
+        <div id="file-4"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>5. Les invités sans limite</h2>
+    <div class="workshop">
+      <div>
+        <p>Dans les paramètres d’une fonction, <code>...invites</code> emballe <strong>tous les arguments en trop</strong> dans un vrai tableau. Une seule fonction, autant d’invités qu’on veut.</p>
+        <pre>function fete(hote, <span class="dots">...</span>invites) {
+  return `${hote} reçoit ${invites.length} invité(s)`;
+}</pre>
+        <p>Et le cousin de la famille : <code>Math.max</code> refuse les cartons fermés. <code>Math.max([3, 9])</code> renvoie <code>NaN</code>, ce qui veut dire, en langage de déménageur, « c’est quoi ce carton ? ». Il faut écrire <code>Math.max(...notes)</code>.</p>
+      </div>
+      <div class="bench">
+        <div class="row" id="invites-5"></div>
+        <div class="result" id="resultat-5"></div>
+        <div class="row"><button type="button" class="ghost" id="raz-5">↺ Tout le monde dehors</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <h2>6. Le carton dans le carton</h2>
+    <div class="workshop">
+      <div>
+        <p>Dernier avertissement de l’entreprise : on déballe <strong>un seul niveau</strong>. Si un objet est lui-même un carton (un tableau, un objet), c’est le même carton dans la copie et dans l’original. On appelle ça une <strong>copie de surface</strong>.</p>
+        <pre>const eleve = { nom: 'Ada', notes: [12] };
+const copie = { <span class="dots">...</span>eleve };
+copie.notes.push(18);
+console.log(eleve.notes);   // ?</pre>
+      </div>
+      <div class="bench">
+        <div class="row"><button type="button" id="reveler-6">Afficher le résultat</button></div>
+        <div class="result" id="resultat-6">// Pariez d’abord, puis cliquez.</div>
+        <p class="verdict" id="verdict-6"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Le contrôle avant livraison</h2>
+    <p>Quatre colis à vérifier. Cliquez sur ce que vous pensez être la bonne réponse.</p>
+    <div class="quiz" id="quiz"></div>
+    <p class="foot" style="margin-top:28px">Résumé de l’entreprise : <code>...</code> à droite d’un <code>=</code> ou dans un appel, ça <strong>déballe</strong> (spread). <code>...</code> à gauche d’un <code>=</code> ou dans les paramètres, ça <strong>emballe</strong> (rest). Aucun carton n’a été maltraité pendant l’écriture de cette page.</p>
+  </div>
+</section>
+
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+// Hero picture: an open box with items flying out in a row.
+const heroFig = $('hero-fig');
+const drawHero = () => {
+  const W = heroFig.clientWidth, H = heroFig.clientHeight;
+  const bw = Math.min(W * .46, 230), bh = bw * .72, bx = W * .08, by = H - bh - 18;
+  const items = ['🪥', '🧴', '🩳', '🕶️', '🦆'];
+  const step = (W - bx - bw - 20) / items.length;
+  heroFig.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Carton ouvert">
+    <ellipse cx="${bx + bw / 2}" cy="${H - 12}" rx="${bw * .6}" ry="10" fill="#000" opacity=".15"/>
+    <polygon points="${bx},${by} ${bx - bw * .22},${by - bh * .38} ${bx + bw * .3},${by - bh * .3} ${bx + bw * .42},${by}" fill="var(--kraft-dark)"/>
+    <polygon points="${bx + bw},${by} ${bx + bw * 1.2},${by - bh * .42} ${bx + bw * .62},${by - bh * .32} ${bx + bw * .55},${by}" fill="var(--kraft-dark)"/>
+    <rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="4" fill="#d9a46b" stroke="var(--ink)" stroke-width="3"/>
+    <rect x="${bx + bw * .4}" y="${by}" width="${bw * .2}" height="${bh}" fill="var(--tape)" opacity=".85"/>
+    <text x="${bx + bw / 2}" y="${by + bh * .62}" text-anchor="middle" font-family="Big Shoulders Stencil Display, Impact" font-weight="900" font-size="${bh * .42}" fill="var(--ink)">...</text>
+    ${items.map((it, i) => {
+      const x = bx + bw + 14 + step * i + step / 2, y = H * .28 + Math.sin(i * 1.3) * 18;
+      return `<text class="fly" x="${x}" y="${y}" text-anchor="middle" font-size="${Math.min(42, step * .8)}" style="animation:pop .5s ${i * .12}s both">${it}</text>`;
+    }).join('')}
+    <path d="M ${bx + bw * .7} ${by - 8} Q ${bx + bw * 1.1} ${H * .1} ${bx + bw + 14 + step * .5} ${H * .22}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 6"/>
+  </svg>`;
+};
+const heroObserver = new ResizeObserver(drawHero);
+heroObserver.observe(heroFig);
+
+// 1. Spread in an array.
+const trousse = ['🪥', '🧴'];
+const showSuitcase = (withDots) => {
+  $('sans-1').setAttribute('aria-pressed', String(!withDots));
+  $('avec-1').setAttribute('aria-pressed', String(withDots));
+  $('dots-1').textContent = withDots ? '...' : '';
+  const valise = withDots ? [...trousse, '🩳', '🕶️'] : [trousse, '🩳', '🕶️'];
+  $('valise').innerHTML = '<span class="label">valise</span>' + valise.map((v) => Array.isArray(v)
+    ? `<span class="box" title="un carton fermé"><span class="label">carton</span>${v.map((x) => `<span class="item">${x}</span>`).join('')}</span>`
+    : `<span class="item">${v}</span>`).join('');
+  $('resultat-1').textContent = 'valise.length → ' + valise.length + '\nvalise → ' + JSON.stringify(valise);
+  const verdict = $('verdict-1');
+  verdict.className = 'verdict ' + (withDots ? 'good' : 'bad');
+  verdict.textContent = withDots ? '4 objets, bien rangés. La brosse à dents est accessible.' : '3 objets, dont un carton fermé. Bon courage pour trouver la brosse à dents.';
+};
+$('sans-1').addEventListener('click', () => showSuitcase(false));
+$('avec-1').addEventListener('click', () => showSuitcase(true));
+showSuitcase(false);
+
+// 2. A label is not a copy.
+let modeCopie = false, a = [], b = [];
+const reset2 = () => {
+  a = ['🧸', '🎮'];
+  b = modeCopie ? [...a] : a;
+  draw2('');
+};
+const draw2 = (message) => {
+  $('mode-etiquette').setAttribute('aria-pressed', String(!modeCopie));
+  $('mode-copie').setAttribute('aria-pressed', String(modeCopie));
+  $('carton-a').innerHTML = a.map((x) => `<span class="item">${x}</span>`).join(' ');
+  $('carton-b').innerHTML = b.map((x) => `<span class="item">${x}</span>`).join(' ');
+  const verdict = $('verdict-2');
+  verdict.className = 'verdict ' + (message.startsWith('Aïe') ? 'bad' : 'good');
+  verdict.textContent = message;
+};
+$('mode-etiquette').addEventListener('click', () => { modeCopie = false; reset2(); });
+$('mode-copie').addEventListener('click', () => { modeCopie = true; reset2(); });
+$('raz-2').addEventListener('click', reset2);
+$('canard').addEventListener('click', () => {
+  b.push('🦆');
+  draw2(a === b ? 'Aïe : a a aussi reçu le canard. a et b sont deux étiquettes sur le même carton.' : 'a n’a pas bougé : b est un carton neuf. Le canard est bien chez b.');
+});
+reset2();
+
+// 3. Spread in objects: the last one wins.
+let choixEnDernier = true;
+const parDefaut = { theme: 'clair', son: true }, choix = { theme: 'sombre' };
+const draw3 = () => {
+  const ordre = choixEnDernier ? ['parDefaut', 'choix'] : ['choix', 'parDefaut'];
+  const fusion = choixEnDernier ? { ...parDefaut, ...choix } : { ...choix, ...parDefaut };
+  $('code-3').innerHTML = esc("const parDefaut = { theme: 'clair', son: true };\nconst choix = { theme: 'sombre' };\nconst reglages = { ") +
+    ordre.map((nom) => '<span class="dots">...</span>' + nom).join(', ') + ' };';
+  $('resultat-3').innerHTML = 'reglages → { theme: <span class="winner">\'' + fusion.theme + '\'</span>, son: ' + fusion.son + ' }';
+  $('verdict-3').className = 'verdict ' + (choixEnDernier ? 'good' : 'bad');
+  $('verdict-3').textContent = choixEnDernier ? 'Le choix de l’utilisateur parle en dernier : il gagne.' : 'Les réglages par défaut parlent en dernier : ils écrasent le choix de l’utilisateur. Il va être ravi.';
+};
+$('echanger').addEventListener('click', () => { choixEnDernier = !choixEnDernier; draw3(); });
+draw3();
+
+// 4. Rest in destructuring.
+const file = ['Ana', 'Bilal', 'Chloé', 'Dan', 'Eva'];
+const noms = ['premier', 'deuxieme', 'troisieme'];
+let servis = 1;
+const draw4 = () => {
+  $('choix-4').innerHTML = [0, 1, 2, 3].map((n) => `<button type="button" data-n="${n}" aria-pressed="${n === servis}">${n} servi${n > 1 ? 's' : ''}</button>`).join('');
+  const gauche = [...noms.slice(0, servis), '<span class="dots">...</span>reste'].join(', ');
+  $('code-4').innerHTML = esc("const file = ['Ana', 'Bilal', 'Chloé', 'Dan', 'Eva'];\nconst [") + gauche + '] = file;';
+  const [reste, nommes] = [file.slice(servis), file.slice(0, servis)];
+  $('file-4').innerHTML = nommes.map((p, i) => `<div class="row"><code>${noms[i]}</code> → <span class="item">🙋 ${p}</span></div>`).join('') +
+    `<div class="box"><span class="label">reste (un tableau de ${reste.length})</span>${reste.map((p) => `<span class="item">🙋 ${p}</span>`).join('')}</div>`;
+  for (const bouton of $('choix-4').querySelectorAll('button')) {
+    bouton.addEventListener('click', () => { servis = Number(bouton.dataset.n); draw4(); });
+  }
+};
+draw4();
+
+// 5. Rest parameters.
+const candidats = ['🐱 Mistigri', '🧛 Comte', '🦖 Rex', '👵 Mamie', '🤖 Bruno'];
+let invites = [];
+const draw5 = () => {
+  $('invites-5').innerHTML = candidats.map((c) => `<button type="button" class="ghost" data-c="${esc(c)}" ${invites.includes(c) ? 'aria-pressed="true"' : ''}>+ ${c}</button>`).join('');
+  const appel = ["'Ada'", ...invites.map((i) => `'${i}'`)].join(', ');
+  $('resultat-5').textContent = `fete(${appel})\n→ invites = ${JSON.stringify(invites)}\n→ "Ada reçoit ${invites.length} invité(s)"`;
+  for (const bouton of $('invites-5').querySelectorAll('button')) {
+    bouton.addEventListener('click', () => {
+      const c = bouton.dataset.c;
+      invites = invites.includes(c) ? invites.filter((x) => x !== c) : [...invites, c];
+      draw5();
+    });
+  }
+};
+$('raz-5').addEventListener('click', () => { invites = []; draw5(); });
+draw5();
+
+// 6. Shallow copy.
+$('reveler-6').addEventListener('click', () => {
+  const eleve = { nom: 'Ada', notes: [12] };
+  const copie = { ...eleve };
+  copie.notes.push(18);
+  $('resultat-6').textContent = 'eleve.notes → ' + JSON.stringify(eleve.notes);
+  $('verdict-6').className = 'verdict bad';
+  $('verdict-6').textContent = 'Surprise : l’original a aussi la note 18. Le tableau notes est un carton dans le carton : il n’a pas été déballé, juste partagé.';
+});
+
+// The quiz.
+const questions = [
+  { code: "const a = [1, 2];\nconst b = [...a, 3];\nconsole.log(b.length);", choix: ['2', '3', '[1, 2, 3]'], bonne: 1, pourquoi: 'a est déballé : 1, 2, puis 3. Trois objets.' },
+  { code: "const o = { x: 1, ...{ x: 9 } };\nconsole.log(o.x);", choix: ['1', 'une erreur', '9'], bonne: 2, pourquoi: 'Le dernier qui parle a raison : x vaut 9.' },
+  { code: "const [tete, ...queue] = ['🐍', '🟩', '🟩'];\nconsole.log(queue);", choix: ["'🟩'", "['🐍', '🟩', '🟩']", "['🟩', '🟩']"], bonne: 2, pourquoi: 'queue emballe tout ce qui reste après tete : un tableau.' },
+  { code: "console.log(Math.max([4, 8]));", choix: ['8', 'NaN', '4'], bonne: 1, pourquoi: 'Math.max reçoit un carton fermé. Il fallait Math.max(...[4, 8]).' },
+];
+$('quiz').innerHTML = questions.map((q, i) => `<div class="bench"><pre>${esc(q.code)}</pre>${q.choix.map((c, j) => `<button type="button" data-q="${i}" data-c="${j}">${esc(c)}</button>`).join('')}<p class="verdict" id="pourquoi-${i}"></p></div>`).join('');
+for (const bouton of $('quiz').querySelectorAll('button')) {
+  bouton.addEventListener('click', () => {
+    const q = questions[Number(bouton.dataset.q)];
+    const juste = Number(bouton.dataset.c) === q.bonne;
+    bouton.classList.add(juste ? 'ok' : 'ko');
+    const p = $('pourquoi-' + bouton.dataset.q);
+    p.className = 'verdict ' + (juste ? 'good' : 'bad');
+    p.textContent = (juste ? 'Livré ! ' : 'Colis renvoyé. ') + q.pourquoi;
+  });
+}
+}
+</script>
